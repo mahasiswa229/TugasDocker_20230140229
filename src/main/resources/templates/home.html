@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+</head>
+<body>
+<h1>MY Website 20230140229</h1>
+<p>Selamat datang di aplikasi!</p>
+
+<a th:href="@{/form}">Input Data Mahasiswa</a> |
+<a th:href="@{/logout}">Logout</a>
+
+<h2>Data Mahasiswa</h2>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>No</th>
+        <th>Nama</th>
+        <th>NIM</th>
+        <th>Jenis Kelamin</th>
+    </tr>
+    <tr th:if="${#lists.isEmpty(users)}">
+        <td colspan="4">Belum ada data</td>
+    </tr>
+    <tr th:each="user, stat : ${users}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${user.nama}"></td>
+        <td th:text="${user.nim}"></td>
+        <td th:text="${user.jenisKelamin}"></td>
+    </tr>
+</table>
+</body>
+</html>
